@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="window">
+        <div class="tracks-window">
+            <label for="file">Open Musics</label>
+            <input type="file" id="file" multiple accept="audio/mpeg, audio/wav, audio/flac">
+
+        </div>
+        <div class="player-window">
+            <audio controls></audio>
+        </div>
+
+    </div>
+    <script>
+        const audio = document.querySelector("audio")
+        const input = document.querySelector("input")
+        const tracks = document.querySelector("div.tracks-window")
+        const files = new Array()
+
+        input.addEventListener("change", function() {
+            for (var gave of input.files) {
+                const name = gave.name
+                const adress = URL.createObjectURL(gave)
+                files.push({name, adress})
+            }
+            Show()
+        })
+
+        function Show() {
+            tracks.innerHTML = ""
+            files.forEach(function(file, index) {
+                const music = document.createElement("div")
+                music.setAttribute("class", "track")
+                music.setAttribute("onclick", `Play(${index})`)
+                music.innerHTML = file.name
+                tracks.appendChild(music)
+            })
+        }
+
+        function Play(index) {
+            audio.setAttribute("src", files[index].adress)
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div>
+        <textarea placeholder="type here"></textarea>
+    </div>
+
+    <script>
+        const text = document.querySelector("textarea")
+
+        text.addEventListener("change", function(event){
+            localStorage.setItem("text", event.target.value)
+        })
+
+        window.onload = function(){
+            const savedText = localStorage.getItem("text") || ""
+
+            text.innerHTML = savedText
+        }
+    </script>
+</body>
+</html>

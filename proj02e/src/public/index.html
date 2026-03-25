@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>Password Generator</h1>
+    <div>
+        <input type="text" placeholder="Here goes the password" name="password">
+        <button onclick="GeneratePassword()">🔑 Generate Password </button>
+        <button onclick="VerifyPassword()">✅ Verify Password </button>
+
+        <script>
+            function GeneratePassword() {
+                const passwordEntrance = document.querySelector("input")
+                const characters = "abcdABCD1234@#$&"
+                var password = ""
+                for (var count = 0; count < 10; count++) {
+                    const random = Math.floor(Math.random() * characters.length)
+                    password += characters[random]
+                }
+                passwordEntrance.value = password
+            }
+            function VerifyPassword() {
+                const passwordEntrance = document.querySelector("input")
+                const title = document.querySelector("h1")
+                const size = passwordEntrance.value.length
+                if (size < 4)
+                title.innerHTML = "Small size!"
+                else if (size < 8) 
+                title.innerHTML = "Medium size!"
+                else
+                title.innerHTML = "Long password!"
+            }
+        </script>
+    </div>
+</body>
+</html>

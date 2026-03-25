@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changing Wallpaper</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="shortcut icon" href="icona.png" type="image/png">
+</head>
+<body>
+    <div>
+        <input type="text" placeholder="Type the Term">
+        <button onclick="ChooseImage">Choose your Wallpaper</button>
+    </div>
+
+    <script>
+        function ChooseImage() {
+            const input = document.querySelector("input")
+            const term = input.value
+            const adress = `https://source.unsplash.com/random/1920x1080?${ term }` 
+            electron.Download(adress)
+            
+        }
+    </script>
+</body>
+</html>

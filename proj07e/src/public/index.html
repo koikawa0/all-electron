@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emailing</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="shortcut icon" href="./icon.png" type="image/png" />
+  </head>
+  <body>
+    <div class="win-bar">
+      <button onclick="window.electron.Close()">🔴</button>
+      <button onclick="window.electron.Maximize()">🟡</button>
+      <button onclick="window.electron.Minimize()">🟢</button>
+    </div>
+    <div class="win-reader">
+      <iframe src="" height="0px" width="100%"></iframe>
+    </div>
+    <div class="win-primary">
+        <img src="./icon.png" onclick="Open('./Book1.pdf')"/>
+    </div>
+
+    <script>
+        function Open(adress) {
+            const body = document.querySelector("iframe")
+            body.setAttribute("src", adress)
+            body.setAttribute("height", "500px")
+        }
+    </script>
+  </body>
+</html>

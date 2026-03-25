@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="detail">
+        <img src="https://i.ibb.co/F81KkSf/background.jpg" alt="background">
+    </div>
+    <div class="form">
+        <h1>IMC</h1>
+        <span name="calculated">00</span>
+        <input type="number" name="mass" placeholder="Kg">
+        <input type="number" name="height" placeholder="m">
+        <button onclick="Calculate()">Calculate</button>
+    </div>
+
+    <div class="form">
+        <h1>Celsius to Farenheit</h1>
+        <span name="transformed"></span>
+        <input type="number" name="temperature" placeholder="Temperature">
+        <button onclick="TransformCelsius()">To Celsius</button>
+        <button onclick="TransformFahrenheit()">To Fahrenheit</button>
+    </div>
+
+    <div class="form">
+        <h1>Centimeter to Inch</h1>
+        <input type="number" name="centimeter" placeholder="cm">
+        <input type="number" name="inch" placeholder="in">
+    </div>
+
+    <script>
+        const massInput = document.querySelector("[name=mass]")
+        const heightInput = document.querySelector("[name=height]")
+        const calculateOutput = document.querySelector("[name=calculated]")
+
+        const temperatureInput = document.querySelector("[name=temperature]")
+        const temperatureOutput = document.querySelector("[name=transformed]")
+
+        const centimeterInput = document.querySelector("[name=centimeter]")
+        const inchInput = document.querySelector("[name=inch]")
+
+        function Calculate() {
+            const heightValue = parseFloat(heightInput.value)
+            const massValue = parseFloat(massInput.value)
+            const result = massValue/(heightValue*heightValue)
+
+            if (result)
+                calculateOutput.innerHTML = result
+        }
+
+        function TransformFahrenheit() {
+            const temperatureValue = parseFloat(temperatureInput.value)
+            if (temperatureInput) {
+                const result = (temperatureValue * (9/5) + 32)
+                temperatureOutput.innerHTML = result + "°F"
+            }
+        }
+        function TransformCelsius() {
+            const temperatureValue = parseFloat(temperatureInput.value)
+            if (temperatureInput) {
+                const result = (temperatureValue * (9/5) - 32)
+                temperatureOutput.innerHTML = result + "°C"
+            }
+        }
+
+        centimeterInput.addEventListener("input", function(event) {
+            const centimeterValue = parseFloat(event.target.value)
+            inchInput.value = centimeterValue/2.54
+        })
+        inchInput.addEventListener("input", function(event) {
+            const inchValue = parseFloat(event.target.value)
+            centimeterInput.value = inchValue*2.54
+        })
+    </script>
+</body>
+</html>

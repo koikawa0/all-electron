@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+* {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+}
+
+body {
+  background-color: #07070f;
+  margin: 32px;
+}
+
+h1 {
+  color: #1a1030;
+  font-size: 24pt;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+h2 {
+  color: #331a58;
+  font-size: 14pt;
+}
+
+p {
+  border-left: 4px dashed #e9ddff;
+  color: #7b3ff2;
+  font-size: 10pt;
+  margin-left: 16px;
+  padding-left: 16px;
+  text-align: justify;
+}
+
+textarea {
+  border-left: 4px dashed #e9ddff;
+  color: #7b3ff2;
+  background: #1a1030;
+  display: block;
+  height: 128px;
+  font-size: 8pt;
+  outline: none;
+  resize: vertical;
+  width: 100%;
+}
+
+button {
+  background: #7b3ff2;
+  border: none;
+  color: #07070f;
+  display: block;
+  font-size: 10pt;
+  font-weight: bold;
+  margin: 16px auto;
+  padding: 4px 16px; 
+}

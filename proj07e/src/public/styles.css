@@ -1,0 +1,45 @@
+* {
+  font-family: "Verdana", sans-serif;
+  font-size: 16pt;
+}
+
+body {
+  background: #323639;
+  color: #fff;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+div.win-bar {
+  align-items: center;
+  background: #323639;
+  display: flex;
+  height: 42px;
+  position: sticky;
+  top: 0px;
+  z-index: 1;
+}
+
+div.win-bar button {
+  background: #323639;
+  border: none;
+  height: 42px;
+  width: 42px;
+}
+
+iframe {
+  border: none;
+}
+
+div.win-primary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  margin: 32px;
+}
+
+div.win-primary img {
+  height: 96px;
+  width: 96px;
+}

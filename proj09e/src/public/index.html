@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body onload="showPages()">
+    <h1>My Diary</h1>
+
+    <div class="pages">
+        <div class="page">
+            <h2>08/12/2025</h2>
+            <p>sans serifing my day above all things</p>
+        </div>
+
+        <div class="page">
+            <h2>09/12/2025</h2>
+            <p>creating my way through my ways</p>
+        </div>
+    </div>
+
+
+
+    <script>
+        function showPages() {
+            const field = document.querySelector("div.pages")
+            const results = JSON.parse(localStorage.getItem("diary") || "[]")
+
+            for (var result of results) {
+                const page = document.createElement("div")
+                page.setAttribute("class", "page")
+                const time = document.createElement("h2")
+                const content = document.createElement("p")
+                time.innerHTML = result.time
+                content.innerHTML = result.content
+                page.appendChild(time)
+                page.appendChild(content)
+                field.appendChild(page)
+            }
+        }
+    </script>
+</body>
+</html>

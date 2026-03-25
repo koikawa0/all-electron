@@ -1,0 +1,12 @@
+const {app, BrowserWindow} = require("electron")
+
+app.whenReady()
+.then(function(){
+    const window = new BrowserWindow({
+        autoHideMenuBar: true,
+        height: 600,
+        width: 800
+    })
+
+    window.loadFile("./public/index.html")
+})
